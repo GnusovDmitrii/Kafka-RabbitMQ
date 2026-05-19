@@ -1,0 +1,11 @@
+POST http://localhost:8080/api/credit-claims
+Content-Type: application/json
+
+{
+  "amount": 500000,
+  "term": 24,
+  "income": 100000,
+  "currentCreditLoad": 15000,
+  "creditRating": 720
+}
+

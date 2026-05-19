@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                   https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.9.xsd">
+    <changeSet id="1" author="netology">
+        <createTable tableName="credit_claims">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="amount" type="DECIMAL(19,2)"/>
+            <column name="term" type="INT"/>
+            <column name="income" type="DECIMAL(19,2)"/>
+            <column name="current_credit_load" type="DECIMAL(19,2)"/>
+            <column name="current_credit_rating" type="INT"/>
+            <column name="status" type="VARCHAR(20)" defaultValue="IN_PROCESS"/>
+        </createTable>
+    </changeSet>
+    <changeSet id="2" author="netology">
+        <addColumn tableName="credit_claims">
+            <column name="created_at" type="TIMESTAMP"/>
+        </addColumn>
+    </changeSet>
+</databaseChangeLog>
